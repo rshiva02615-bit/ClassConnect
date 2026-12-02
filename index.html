@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ClassConnect | School Learning Portal</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:#f4f7fb;color:#172033;
+min-height:100vh
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+
+header{
+background:linear-gradient(135deg,#243bff,#6c35ff);
+color:white;padding:15px 5%;
+display:flex;align-items:center;justify-content:space-between;
+position:sticky;top:0;z-index:100
+}
+.logo{font-size:23px;font-weight:800}
+.logo span{font-size:12px;display:block;opacity:.8}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{
+background:rgba(255,255,255,.15);color:white;
+padding:9px 13px;border-radius:9px
+}
+.nav button:hover{background:rgba(255,255,255,.28)}
+
+.container{max-width:1200px;margin:25px auto;padding:0 18px}
+
+.hero{
+background:linear-gradient(135deg,#1d2dff,#8b35ff);
+color:white;border-radius:24px;padding:35px;
+margin-bottom:25px;
+box-shadow:0 15px 40px rgba(48,52,180,.2)
+}
+.hero h1{font-size:38px;margin-bottom:10px}
+.hero p{opacity:.9;max-width:700px;line-height:1.6}
+
+.card{
+background:white;border-radius:17px;padding:20px;
+margin-bottom:20px;
+box-shadow:0 5px 20px rgba(20,30,60,.07)
+}
+.card h2{margin-bottom:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat{
+background:white;padding:20px;border-radius:15px;
+box-shadow:0 5px 18px rgba(20,30,60,.06)
+}
+.stat b{font-size:28px;display:block;margin-bottom:5px}
+.stat span{color:#687085;font-size:14px}
+
+label{font-size:13px;font-weight:bold;margin-bottom:6px;display:block}
+input,select,textarea{
+width:100%;padding:11px 12px;border:1px solid #d8deea;
+border-radius:10px;outline:none;background:white
+}
+input:focus,select:focus,textarea:focus{border-color:#4b55ff}
+textarea{min-height:110px;resize:vertical}
+
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.full{grid-column:1/-1}
+
+.btn{
+background:#4353ff;color:white;padding:11px 16px;
+border-radius:10px;font-weight:bold
+}
+.btn:hover{filter:brightness(.94)}
+.btn.secondary{background:#eef0ff;color:#3544db}
+.btn.danger{background:#ef4444}
+.btn.success{background:#16a34a}
+.btn.dark{background:#20283b}
+.btn.small{padding:7px 10px;font-size:13px}
+
+.auth{
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px;
+background:linear-gradient(135deg,#1727bb,#722cff)
+}
+.authbox{
+background:white;width:100%;max-width:500px;
+border-radius:24px;padding:30px;box-shadow:0 20px 70px #0004
+}
+.authbox h1{text-align:center;margin-bottom:8px}
+.authbox .subtitle{text-align:center;color:#70798b;margin-bottom:25px}
+.auth-tabs{display:flex;margin-bottom:20px;background:#f0f2f7;border-radius:10px;padding:4px}
+.auth-tabs button{width:50%;padding:10px;border-radius:8px;background:transparent}
+.auth-tabs button.active{background:white;box-shadow:0 2px 8px #0001}
+
+.work{
+border:1px solid #e2e6ef;border-radius:15px;
+padding:18px;margin-bottom:15px;background:#fff
+}
+.work-head{display:flex;justify-content:space-between;gap:15px}
+.work-title{font-size:19px;font-weight:bold;margin-bottom:7px}
+.meta{font-size:13px;color:#687085;line-height:1.7}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.tag{
+background:#eef1ff;color:#3544db;
+padding:4px 8px;border-radius:20px;font-size:12px
+}
+.work-desc{margin:12px 0;line-height:1.6;white-space:pre-wrap}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.like.active{background:#dbeafe;color:#1d4ed8}
+.dislike.active{background:#fee2e2;color:#b91c1c}
+
+.comments{
+margin-top:15px;border-top:1px solid #eee;padding-top:15px
+}
+.comment{
+background:#f5f7fb;padding:9px 11px;border-radius:9px;
+margin-bottom:8px;font-size:14px
+}
+.comment b{color:#334155}
+.comment small{color:#8a93a5}
+
+.comment-form{display:flex;gap:7px;margin-top:10px}
+.comment-form input{flex:1}
+
+.leader{
+display:flex;align-items:center;gap:14px;
+padding:13px;border-bottom:1px solid #edf0f5
+}
+.rank{
+width:35px;height:35px;border-radius:50%;
+background:#eef1ff;color:#3544db;
+display:flex;align-items:center;justify-content:center;font-weight:bold
+}
+.avatar{
+width:42px;height:42px;border-radius:50%;
+background:linear-gradient(135deg,#4353ff,#8b35ff);
+color:white;display:flex;align-items:center;justify-content:center;
+font-weight:bold
+}
+.leader-info{flex:1}
+.points{font-weight:bold;color:#4353ff}
+.reward{
+display:inline-block;background:#fff4cc;color:#9a6800;
+padding:4px 8px;border-radius:15px;font-size:12px;margin-left:5px
+}
+
+.searchbox{
+background:#111827;color:white;border-radius:18px;padding:20px;margin-bottom:20px
+}
+.searchbox h2{margin-bottom:14px}
+.searchgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.searchgrid input,.searchgrid select{background:#fff}
+.search-buttons{margin-top:12px;display:flex;gap:8px}
+
+.admin{
+border:2px solid #7c3aed;background:#faf7ff
+}
+.admin-badge{
+background:#7c3aed;color:white;padding:4px 9px;
+border-radius:15px;font-size:11px;font-weight:bold
+}
+
+.notice{
+padding:12px 15px;background:#fff7d6;border-left:4px solid #eab308;
+border-radius:8px;margin-bottom:15px;font-size:14px
+}
+
+.empty{text-align:center;padding:40px;color:#7b8495}
+footer{text-align:center;padding:30px;color:#7c8495}
+
+@media(max-width:850px){
+.grid,.stats,.searchgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+.grid,.stats,.formgrid,.searchgrid{grid-template-columns:1fr}
+.hero h1{font-size:28px}
+header{align-items:flex-start;gap:10px;flex-direction:column}
+.nav{width:100%}
+.nav button{flex:1}
+.work-head{flex-direction:column}
+}
+
+/* PROFESSIONAL UPGRADE */
+:root{--primary:#4353ff;--bg:#f4f7fb;--text:#172033;--card:#fff;--muted:#687085;--border:#e2e6ef}
+body.dark{--bg:#0b1020;--text:#edf2ff;--card:#151c2f;--muted:#aab3c7;--border:#2a3550;background:var(--bg)}
+body.dark input,body.dark select,body.dark textarea{background:#0f1628;color:#edf2ff;border-color:#33405e}
+body.dark .card,body.dark .stat,body.dark .work{background:var(--card);color:var(--text);border-color:var(--border)}
+body.dark .comment{background:#202941}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.quick{padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--card);cursor:pointer;transition:.2s}.quick:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0001}.status{display:inline-block;padding:4px 8px;border-radius:12px;background:#dcfce7;color:#166534;font-size:12px;font-weight:bold}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.toolbar>*{max-width:240px}.notification{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px #0003;z-index:999;display:none}.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}.modal-box{background:var(--card);color:var(--text);width:100%;max-width:650px;border-radius:20px;padding:24px;max-height:90vh;overflow:auto}.badge-green{background:#dcfce7;color:#166534;padding:4px 8px;border-radius:12px;font-size:12px;font-weight:bold}.danger-text{color:#dc2626}.progress{height:9px;background:#e5e7eb;border-radius:20px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,#4353ff,#8b35ff)}
+@media(max-width:850px){.quick-grid,.profile-grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.quick-grid,.profile-grid{grid-template-columns:1fr}}
+
+/* SCHOOL-READY ENHANCEMENTS */
+.school-grid{display:grid;grid-template-columns:2fr 1fr;gap:18px}
+.announcement{padding:14px;border:1px solid #e4e8f2;border-radius:14px;margin:10px 0;background:#fafbff}
+.announcement h3{margin-bottom:5px}.announcement small{color:#7b8495}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick{padding:15px;border:1px solid #e4e8f2;border-radius:14px;background:white;text-align:left}
+.quick:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,30,60,.08)}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#16a34a;margin-right:6px}
+.toast{position:fixed;right:20px;bottom:20px;background:#172033;color:white;padding:13px 17px;border-radius:12px;z-index:600;box-shadow:0 10px 30px #0004}
+@media(max-width:800px){.school-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:1fr}}
+@media print{header,.nav,.actions,.btn,footer,.searchbox{display:none!important}.card,.work{box-shadow:none!important;border:1px solid #ddd!important}}
+
+/* OPEN WORK MODAL */
+#workModal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px;z-index:2000}
+#workModal.show{display:flex}
+#workModal .modal-card{background:#fff;color:#172033;width:min(760px,100%);max-height:90vh;overflow:auto;border-radius:20px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.3)}
+body.dark #workModal .modal-card{background:#151c2f;color:#edf2ff}
+#workModal .modal-close{float:right;background:#eef0ff;color:#3544db;border:0;border-radius:9px;padding:8px 12px;font-weight:bold}
+
+.multi-page-picker{margin-top:12px}.page-preview-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}.page-preview{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}.page-preview img{width:70px;height:90px;object-fit:cover;border-radius:8px;border:1px solid #cbd5e1}.page-preview .page-name{flex:1}.page-remove{border:0;border-radius:8px;padding:7px 10px;cursor:pointer}.page-gallery{display:flex;flex-direction:column;gap:12px;margin-top:12px}.page-card{border:1px solid #e2e8f0;border-radius:12px;padding:10px;background:#f8fafc}.page-card img{display:block;width:100%;max-height:700px;object-fit:contain;border-radius:8px;cursor:pointer;background:#fff}.page-label{font-weight:800;margin-bottom:8px}.page-count{font-size:13px;color:#64748b;margin-top:8px}
+
+/* Welcome Guide */
+.guide-overlay{position:fixed;inset:0;background:rgba(10,16,35,.72);backdrop-filter:blur(5px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.guide-box{width:min(850px,96vw);max-height:90vh;overflow:auto;background:white;border-radius:24px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.35)}
+.guide-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}
+.guide-head h2{font-size:28px}
+.guide-close{background:#eef0ff;color:#3544db;padding:8px 12px;border-radius:10px;font-weight:bold}
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.guide-item{border:1px solid #e1e5ef;border-radius:15px;padding:15px;background:#f9faff}
+.guide-item b{display:block;margin-bottom:6px;font-size:16px}
+.guide-item p{color:#657087;line-height:1.5;font-size:14px}
+.guide-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+@media(max-width:700px){.guide-grid{grid-template-columns:1fr}.guide-box{padding:20px}.guide-head h2{font-size:22px}}
+</style>
+
+<style id="final-search-download-style">
+/* Justdial-style search result cards */
+#searchResults{display:grid;gap:14px}
+#searchResults .work{border:1px solid #e5e7eb;border-radius:14px;background:#fff;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+#searchResults .work-title{font-size:19px;font-weight:800;margin-bottom:7px}
+#searchResults .meta{color:#667085;font-size:13px;line-height:1.55}
+#searchResults .work-desc{margin:13px 0;line-height:1.55}
+#searchResults .search-download{display:inline-flex;align-items:center;gap:7px;background:#111827;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer}
+#searchResults .search-download:hover{opacity:.9}
+#searchResults .result-file{margin:10px 0 2px;padding:10px 12px;background:#f8fafc;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:650px){#searchResults .result-file{align-items:flex-start;flex-direction:column}}
+</style>
+
+<style id="image-preview-style">
+.attachment-preview{margin:12px 0;border:1px solid #e5e7eb;border-radius:12px;padding:10px;background:#f8fafc}.attachment-preview img{display:block;width:min(100%,420px);max-height:300px;object-fit:contain;border-radius:9px;cursor:pointer;background:#fff}.attachment-preview .preview-label{font-size:12px;color:#667085;margin-bottom:7px;font-weight:700}.image-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:20px;z-index:4000}.image-lightbox.show{display:flex}.image-lightbox img{max-width:95vw;max-height:90vh;object-fit:contain;border-radius:10px}.image-lightbox button{position:absolute;top:18px;right:18px;border:0;border-radius:10px;padding:9px 13px;font-size:18px;cursor:pointer}
+</style>
+<style id="subscribe-style">.creator-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #e5e7eb;border-radius:12px;margin:8px 0;background:#fff}.creator-info{display:flex;align-items:center;gap:10px}.creator-avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#eef2ff;font-weight:800}.subscribe-btn{border:0;border-radius:999px;padding:9px 15px;background:#ef233c;color:#fff;font-weight:800;cursor:pointer}.subscribe-btn.subscribed{background:#111827}.notify-btn{position:relative}.notify-badge{position:absolute;top:-5px;right:-4px;background:#ef233c;color:#fff;border-radius:99px;min-width:19px;height:19px;font-size:11px;display:none;align-items:center;justify-content:center}.notify-panel{position:fixed;right:20px;top:78px;width:min(390px,calc(100vw - 30px));max-height:70vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px #0003;z-index:3500;padding:16px;display:none}.notify-panel.show{display:block}.notify-item{padding:12px;border-bottom:1px solid #edf0f5}.notify-item.unread{background:#f4f7ff;border-radius:10px}.empty-notify{text-align:center;padding:25px;color:#667085}.subscribe-modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;z-index:3600}.subscribe-modal.show{display:flex}.subscribe-card{background:#fff;width:min(560px,100%);max-height:85vh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0005}</style>
+<style id="school-professional-theme">
+/* ClassConnect — professional school portal theme */
+:root{
+  --school-navy:#142b4a;
+  --school-blue:#245b8f;
+  --school-teal:#147d83;
+  --school-bg:#f3f6fa;
+  --school-ink:#1d2b3d;
+  --school-muted:#64748b;
+  --school-line:#dce4ed;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--school-bg);
+  color:var(--school-ink);
+  letter-spacing:.005em;
+}
+header{
+  background:var(--school-navy);
+  padding:13px clamp(16px,4vw,56px);
+  box-shadow:0 3px 16px rgba(16,36,62,.16);
+  border-bottom:3px solid var(--school-teal);
+}
+.logo{font-size:22px;letter-spacing:.01em}
+.logo span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.nav{gap:6px}
+.nav button{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.17);
+  border-radius:8px;
+  padding:9px 11px;
+  font-size:13px;
+  transition:background .18s,border-color .18s;
+}
+.nav button:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.4)}
+.container{max-width:1280px;margin:28px auto;padding:0 clamp(14px,2.5vw,28px)}
+.hero{
+  background:linear-gradient(115deg,#17395e 0%,#245b8f 65%,#147d83 100%);
+  border-radius:16px;
+  padding:clamp(25px,4vw,42px);
+  box-shadow:0 10px 28px rgba(20,43,74,.12);
+  margin-bottom:22px;
+}
+.hero h1{font-size:clamp(27px,3vw,36px);font-weight:700;letter-spacing:-.025em}
+.hero p{font-size:15px;line-height:1.75;max-width:760px}
+.card,.stat,.work{
+  border:1px solid var(--school-line);
+  border-radius:13px;
+  box-shadow:0 3px 12px rgba(20,43,74,.045);
+}
+.card{padding:22px}
+.card h2{font-size:19px;color:var(--school-navy);font-weight:700}
+.stats{gap:13px}
+.stat{padding:18px 20px;border-top:3px solid var(--school-teal)}
+.stat b{font-size:27px;color:var(--school-navy)}
+.stat span{color:var(--school-muted);font-size:13px}
+.quick{
+  border:1px solid var(--school-line);
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(20,43,74,.035);
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.quick:hover{border-color:#9ab8cf;box-shadow:0 7px 18px rgba(20,43,74,.08)}
+.btn{
+  background:var(--school-blue);
+  border-radius:8px;
+  padding:10px 15px;
+  font-weight:650;
+  transition:filter .18s,transform .18s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.secondary{background:#eaf1f7;color:var(--school-navy)}
+.btn.dark{background:var(--school-navy)}
+.btn.success{background:#187a60}
+.btn.danger{background:#b83b45}
+input,select,textarea{
+  border:1px solid #cbd6e2;
+  border-radius:8px;
+  padding:11px 12px;
+  color:var(--school-ink);
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--school-teal);
+  box-shadow:0 0 0 3px rgba(20,125,131,.12);
+}
+label{color:#33465d;font-size:12px;letter-spacing:.025em;text-transform:uppercase}
+.auth{
+  background:linear-gradient(135deg,#142b4a,#245b8f 65%,#147d83);
+}
+.authbox{
+  max-width:470px;
+  border-radius:16px;
+  padding:clamp(24px,4vw,36px);
+  box-shadow:0 24px 70px rgba(5,20,40,.25);
+  border:1px solid rgba(255,255,255,.5);
+}
+.authbox h1{color:var(--school-navy);font-size:29px}
+.authbox .subtitle{line-height:1.7}
+.auth-tabs{background:#edf2f7}
+.auth-tabs button{font-weight:600;color:#52647a}
+.auth-tabs button.active{color:var(--school-navy)}
+.work{padding:19px;margin-bottom:14px}
+.work-title{color:var(--school-navy);font-size:18px}
+.meta{color:var(--school-muted)}
+.tag{background:#eaf2f7;color:#245b8f;font-weight:600}
+.searchbox{background:var(--school-navy);border-radius:14px}
+.notice{background:#f4f8fb;border-left-color:var(--school-teal);color:#40556b}
+.admin{border:1px solid #c9b8e8;background:#fbf9ff}
+.admin-badge{background:#60458b}
+.school-grid{align-items:start}
+.announcement{background:#f9fbfd;border-color:var(--school-line)}
+.status-dot{background:var(--school-teal)}
+footer{
+  background:#eaf0f5;
+  color:#5e6f82;
+  border-top:1px solid var(--school-line);
+  font-size:13px;
+  line-height:1.8;
+}
+button:focus-visible,[role="button"]:focus-visible{
+  outline:3px solid rgba(20,125,131,.45);
+  outline-offset:2px;
+}
+a{color:var(--school-blue)}
+body.dark{
+  --bg:#0e1725;--text:#e7eef7;--card:#172437;--muted:#a8b7c9;--border:#304158;
+  background:#0e1725;color:#e7eef7;
+}
+body.dark .card h2,body.dark .work-title,body.dark .stat b{color:#e7eef7}
+body.dark .quick,body.dark .announcement{background:#172437;color:#e7eef7;border-color:#304158}
+body.dark footer{background:#121e2e;color:#a8b7c9;border-color:#304158}
+body.dark .notice{background:#1c2b3e;color:#c9d7e6}
+@media(max-width:850px){
+  header{position:relative;align-items:flex-start}
+  .nav{display:flex;overflow-x:auto;max-width:100%;padding-bottom:4px}
+  .nav button{white-space:nowrap;flex:0 0 auto}
+}
+@media(max-width:600px){
+  .hero{border-radius:13px}
+  .card{padding:17px}
+  .authbox{border-radius:14px}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .hero{background:#fff!important;color:#111;border:1px solid #bbb;box-shadow:none}
+  .hero p{color:#333}
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- AUTH -->
+<div id="authScreen" class="auth">
+<div class="authbox">
+
+<h1>📚 ClassConnect</h1>
+<div class="subtitle">School Learning & Collaboration Portal<br><small>Notes • Assignments • Projects • Class Resources</small></div>
+
+<div class="auth-tabs">
+<button id="loginTab" class="active" onclick="showLogin()">Login</button>
+<button id="registerTab" onclick="showRegister()">Create Account</button>
+</div>
+
+<div id="loginBox">
+<div style="margin-bottom:13px">
+<label>Username</label>
+<input id="loginUsername" placeholder="Enter username" autocomplete="username" onkeydown="if(event.key==='Enter')login()">
+</div>
+<div style="margin-bottom:15px">
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')login()">
+</div>
+<button class="btn" style="width:100%" onclick="login()">Login</button>
+</div>
+
+<div id="registerBox" class="hidden">
+<div class="formgrid">
+
+<div>
+<label>Full Name</label>
+<input id="regName" placeholder="Your name">
+</div>
+
+<div>
+<label>Username</label>
+<input id="regUsername" placeholder="Choose username">
+</div>
+
+<div>
+<label>Password</label>
+<input id="regPassword" type="password" placeholder="Create password">
+</div>
+
+<div>
+<label>Class</label>
+<select id="regClass">
+<option value="">Select class</option>
+<option>6</option><option>7</option><option>8</option>
+<option>9</option><option>10</option><option>11</option><option>12</option>
+</select>
+</div>
+
+<div>
+<label>Section</label>
+<input id="regSection" placeholder="A / B / C">
+</div>
+
+<div>
+<label>Roll Number</label>
+<input id="regRoll" placeholder="Roll number">
+</div>
+
+</div>
+
+<button class="btn" style="width:100%;margin-top:15px" onclick="register()">Create Account</button>
+</div>
+
+<div id="authMessage" style="margin-top:15px;text-align:center;color:#ef4444"></div>
+</div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+<header>
+<div class="logo">ClassConnect <span id="siteTagline">School Learning & Collaboration Portal</span></div>
+<div class="nav">
+<button onclick="go('home')">🏠 Home</button><button onclick="go('school')">🏫 School Hub</button>
+<button onclick="go('find')">🔎 Find Work</button>
+<button onclick="go('upload')">➕ Post Work</button>
+<button onclick="go('ranking')">🏆 Ranking</button>
+<button onclick="go('profile')">👤 Profile</button>
+<button onclick="go('saved')">🔖 Saved</button>
+<button class="notify-btn" onclick="toggleNotifications()">🔔 Notifications <span id="notifyBadge" class="notify-badge">0</span></button><button onclick="showGuide()">📖 Guide</button><button onclick="go('settings')">🛠️ Settings</button>
+<button id="adminNav" class="hidden" onclick="go('admin')">⚙️ Admin</button>
+<button onclick="logout()">Logout</button>
+</div>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+<section id="homePage">
+
+<div class="hero">
+<h1 id="heroTitle">A Better Way to Learn Together.</h1>
+<p id="heroText">
+A shared academic space for students to organise class notes, assignments, projects and learning resources. Share responsibly, support your classmates and learn together.
+</p>
+</div>
+
+<div class="quick-grid" style="margin-bottom:20px">
+<div class="quick" onclick="go('upload')"><b>➕ Post Work</b><div class="meta">Share notes, homework or projects</div></div>
+<div class="quick" onclick="go('find')"><b>🔎 Find Work</b><div class="meta">Search the student library</div></div>
+<div class="quick" onclick="go('ranking')"><b>🏆 Ranking</b><div class="meta">See top contributors</div></div>
+<div class="quick" onclick="go('saved')"><b>🔖 Saved</b><div class="meta">Your bookmarked work</div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><b id="statWorks">0</b><span>Total Work</span></div>
+<div class="stat"><b id="statStudents">0</b><span>Students</span></div>
+<div class="stat"><b id="statLikes">0</b><span>Total Likes</span></div>
+<div class="stat"><b id="statRewards">0</b><span>Rewards Earned</span></div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>🔥 Best Student Work</h2>
+<div id="bestWorks"></div>
+</div>
+
+<div class="card">
+<h2>🆕 Latest Work</h2>
+<div id="latestWorks"></div>
+</div>
+
+</section>
+
+<!-- FIND -->
+<section id="findPage" class="hidden">
+
+<div class="searchbox">
+<h2>🔎 Find Student Work</h2>
+
+<div class="searchgrid" style="grid-template-columns:repeat(3,1fr)">
+
+<div>
+<label>Class</label>
+<select id="searchClass">
+<option value="">Any Class</option>
+<option>6</option><option>7</option><option>8</option>
+<option>9</option><option>10</option><option>11</option><option>12</option>
+</select>
+</div>
+
+<div>
+<label>Subject</label>
+<input id="searchSubject" placeholder="Science, Maths...">
+</div>
+
+<div>
+<label>Chapter</label>
+<input id="searchTopic" placeholder="Chapter name">
+</div>
+
+</div>
+
+<div class="search-buttons"><select id="searchSort" onchange="searchWorks()"><option value="new">Newest first</option><option value="likes">Most liked</option><option value="rating">Best rated</option></select>
+<button class="btn" onclick="searchWorks()">🔎 Search</button>
+<button class="btn secondary" onclick="clearSearch()">Clear</button>
+</div>
+</div>
+
+<div class="card">
+<h2 id="searchResultTitle">Student Work Library</h2>
+<div id="searchResults"></div>
+</div>
+
+</section>
+
+<!-- UPLOAD -->
+<section id="uploadPage" class="hidden">
+
+<div class="card">
+<h2>➕ Post Student Work</h2>
+
+<div class="notice">
+Your work will be visible to other students through <b>Find Student Work</b>.
+</div>
+
+<div class="formgrid">
+
+<div>
+<label>Work Type *</label>
+<select id="workType">
+<option>Notes</option>
+<option>Homework</option>
+<option>Classwork</option>
+<option>Project</option>
+<option>Assignment</option>
+<option>Revision</option>
+<option>Question Paper</option>
+<option>Other</option>
+</select>
+</div>
+
+<div>
+<label>Subject *</label>
+<input id="workSubject" placeholder="e.g. Science">
+</div>
+
+<div>
+<label>Class *</label>
+<select id="workClass">
+<option>6</option><option>7</option><option>8</option>
+<option>9</option><option>10</option><option>11</option><option>12</option>
+</select>
+</div>
+
+<div>
+<label>Section *</label>
+<input id="workSection" placeholder="A">
+</div>
+
+<div>
+<label>Roll Number</label>
+<input id="workRoll">
+</div>
+
+<div>
+<label>Teacher</label>
+<input id="workTeacher" placeholder="Teacher name">
+</div>
+
+<div>
+<label>Title *</label>
+<input id="workTitle" placeholder="e.g. Motion Complete Notes">
+</div>
+
+<div>
+<label>Chapter</label>
+<input id="workChapter" placeholder="Chapter name">
+</div>
+
+<div>
+<label>Topic</label>
+<input id="workTopic" placeholder="Topic">
+</div>
+
+<div>
+<label>Date</label>
+<input id="workDate" type="date">
+</div>
+
+<div class="full">
+<label>Description / Work Content *</label>
+<textarea id="workDescription" placeholder="Write your notes, homework answer, explanation or details here..."></textarea>
+</div>
+
+<div class="full multi-page-picker">
+<label>📚 Attach Pages (select 1 or up to 50 photos)</label>
+<input id="workFile" type="file" accept="image/*" multiple onchange="previewSelectedPages()">
+<div class="meta">Select all pages at once. They will be published as ONE post and automatically named Page 1, Page 2, Page 3...</div>
+<div id="pagePreviewList" class="page-preview-list"></div>
+</div>
+
+</div>
+
+<button class="btn" style="margin-top:15px" onclick="postWork()">🚀 Publish Work</button>
+</div>
+
+</section>
+
+<!-- RANKING -->
+<section id="rankingPage" class="hidden">
+
+<div class="hero">
+<h1>🏆 Student Ranking</h1>
+<p>The best contributors rise to the top by earning likes on their useful work.</p>
+</div>
+
+<div class="card">
+<h2>🥇 Top Students</h2>
+<div id="leaderboard"></div>
+</div>
+
+<div class="card">
+<h2>⭐ How Points Work</h2>
+<p style="line-height:1.8">
+👍 Every <b>5 likes</b> received on your work = <b>1 point</b>.<br>
+🏆 Every <b>5 points</b> = <b>1 reward</b>.<br>
+🔥 Students with the highest points and likes appear at the top.
+</p>
+</div>
+
+</section>
+
+<!-- PROFILE -->
+<section id="profilePage" class="hidden">
+
+<div class="card">
+<h2>👤 My Profile</h2>
+<div id="profileInfo"></div>
+</div>
+
+<div class="card">
+<h2>📚 My Work</h2>
+<div id="myWorks"></div>
+</div>
+
+</section>
+
+<!-- SAVED -->
+<section id="savedPage" class="hidden">
+<div class="hero"><h1>🔖 Saved Work</h1><p>Keep important notes, homework and projects in one place.</p></div>
+<div class="card"><div class="toolbar"><input id="savedSearch" placeholder="Search saved work..." oninput="renderSaved()"><select id="savedSort" onchange="renderSaved()"><option value="new">Newest</option><option value="likes">Most liked</option></select></div><div id="savedResults" style="margin-top:15px"></div></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settingsPage" class="hidden">
+<div class="hero"><h1>🛠️ Account & App Settings</h1><p>Personalize your ClassConnect experience.</p></div>
+<div class="card"><h2>🎨 Appearance</h2><div class="actions"><button class="btn" onclick="setTheme('light')">☀️ Light</button><button class="btn dark" onclick="setTheme('dark')">🌙 Dark</button><button class="btn secondary" onclick="setTheme('system')">💻 System</button></div></div>
+<div class="card"><h2>👤 Profile Details</h2><div class="formgrid"><div><label>Full Name</label><input id="setName"></div><div><label>Section</label><input id="setSection"></div><div><label>Roll Number</label><input id="setRoll"></div><div><label>Class</label><select id="setClass"><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div></div><button class="btn" style="margin-top:15px" onclick="saveProfileSettings()">💾 Save Profile</button></div>
+<div class="card"><h2>🔐 Account</h2><button class="btn secondary" onclick="changePassword()">Change Password</button> <button class="btn danger" onclick="logout()">Logout</button></div>
+</section>
+
+<!-- ADMIN -->
+<section id="adminPage" class="hidden">
+
+<div class="hero">
+<h1>⚙️ Admin Control Center</h1>
+<p>Full website management.</p>
+</div>
+
+<div class="card admin">
+<h2>👑 Administrator</h2>
+<p>Logged in as: <b id="adminName"></b> <span class="admin-badge">SUPER ADMIN</span></p>
+<div class="notice" style="margin-top:12px">
+Admin accounts are permanent. <b>rudravip_478</b> and <b>skull_piyush</b> use separate passwords.
+</div>
+<div class="actions" style="margin-top:12px">
+<button class="btn dark" onclick="switchAccount()">🔄 Switch Account</button>
+</div>
+</div>
+
+<div class="card admin">
+<h2>🎨 Edit Website</h2>
+
+<div class="formgrid">
+
+<div>
+<label>Website Title</label>
+<input id="editTitle">
+</div>
+
+<div>
+<label>Tagline</label>
+<input id="editTagline">
+</div>
+
+<div class="full">
+<label>Home Heading</label>
+<input id="editHeroTitle">
+</div>
+
+<div class="full">
+<label>Home Description</label>
+<textarea id="editHeroText"></textarea>
+</div>
+
+</div>
+
+<button class="btn" style="margin-top:15px" onclick="saveSiteSettings()">💾 Save Website Changes</button>
+</div>
+
+<div class="card admin">
+<h2>👥 Manage Students</h2>
+<div id="adminUsers"></div>
+</div>
+
+<div class="card admin">
+<h2>📚 Manage All Work</h2>
+<div id="adminWorks"></div>
+</div>
+
+<div class="card admin">
+<h2>💬 Manage Comments</h2>
+<div id="adminComments"></div>
+</div>
+
+
+<div class="card admin"><h2>📊 System Dashboard</h2><div class="stats"><div class="stat"><b id="admWorks">0</b><span>Total Work</span></div><div class="stat"><b id="admUsers">0</b><span>Students</span></div><div class="stat"><b id="admComments">0</b><span>Comments</span></div><div class="stat"><b id="admStorage">Local</b><span>Storage Mode</span></div></div><div class="notice" style="margin-top:15px">💡 This version saves data in this browser on this device. Other students on different devices will not see the same posts unless a cloud database is connected.</div></div>
+<div class="card admin"><h2>🧰 Maintenance</h2><div class="actions"><button class="btn secondary" onclick="exportData()">📤 Export Backup</button><button class="btn secondary" onclick="importData()">📥 Import Backup</button><button class="btn secondary" onclick="window.print()">🖨️ Print</button></div></div>
+
+<div class="card admin"><h2>📢 School Hub Manager</h2><p class="meta">Admins can publish announcements and upcoming task reminders for this browser. The live cloud database can be connected separately.</p><div class="formgrid" style="margin-top:12px"><div><label>Announcement title</label><input id="annTitle" placeholder="e.g. Science project deadline"></div><div><label>Date</label><input id="annDate" type="date"></div><div class="full"><label>Message</label><textarea id="annText" placeholder="Write the announcement..."></textarea></div></div><div class="actions"><button class="btn" onclick="addAnnouncement()">📢 Publish Announcement</button><button class="btn secondary" onclick="clearAnnouncements()">Clear Announcements</button></div><div id="adminAnnouncements" style="margin-top:12px"></div></div>
+<div class="card admin">
+<h2>🏆 Manage Rankings / Rewards</h2>
+<button class="btn secondary" onclick="recalculateAll()">🔄 Recalculate Points</button>
+<button class="btn danger" onclick="resetAllData()">⚠️ Reset Website Data</button>
+</div>
+
+</section>
+
+
+<section id="schoolPage" class="hidden">
+<div class="hero"><h1>🏫 School Hub</h1><p>Important announcements, upcoming work, school resources and quick access — all in one place.</p></div>
+<div class="school-grid">
+<div class="card"><h2>📢 School Announcements</h2><div id="announcementsList"></div></div>
+<div class="card"><h2>⚡ Quick Access</h2><div class="quick-grid">
+<button class="quick" onclick="go('find')">🔎<br><b>Find Work</b><br><small>Search notes & homework</small></button>
+<button class="quick" onclick="go('upload')">➕<br><b>Share Work</b><br><small>Help your classmates</small></button>
+<button class="quick" onclick="go('ranking')">🏆<br><b>Leaderboard</b><br><small>See top contributors</small></button>
+<button class="quick" onclick="go('profile')">👤<br><b>My Profile</b><br><small>Manage your account</small></button>
+</div></div>
+</div>
+<div class="card"><h2>📅 Upcoming School Tasks</h2><div id="deadlinesList"></div></div>
+<div class="card"><h2>🛡️ Community Rules</h2><div style="line-height:1.8"><b>1.</b> Share only genuine school-related work.<br><b>2.</b> Respect classmates and teachers.<br><b>3.</b> Never post personal, private or harmful information.<br><b>4.</b> Do not upload copyrighted material you do not have permission to share.<br><b>5.</b> Report inappropriate content to an administrator.</div></div>
+</section>
+
+</main>
+
+
+<div id="workModal" onclick="if(event.target===this)closeWork()">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeWork()">✕ Close</button>
+    <div id="workModalContent"></div>
+  </div>
+</div>
+
+<div id="subscribeModal" class="subscribe-modal" onclick="if(event.target===this)closeSubscribePopup()"><div class="subscribe-card"><h2>🔔 Subscribe to classmates</h2><p class="meta">Subscribe to students who post work. You will get a notification whenever they post something new.</p><div id="creatorList" style="margin-top:14px"></div><div style="text-align:right;margin-top:15px"><button class="btn secondary" onclick="closeSubscribePopup()">Maybe later</button></div></div></div><div id="notifyPanel" class="notify-panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>🔔 Notifications</h3><button class="btn secondary small" onclick="markNotificationsRead()">Mark all read</button></div><div id="notificationList" style="margin-top:8px"></div></div><footer>
+<b>ClassConnect</b> — School Learning & Collaboration Portal<br>
+A respectful space to share knowledge, celebrate effort and support learning.
+</footer>
+
+</div>
+
+<script>
+/* =========================================================
+   CLASSCONNECT
+   ADMIN USERNAMES:
+   rudravip_478
+   skull_piyush
+   ========================================================= */
+
+const ADMIN_USERS=["rudravip_478","skull_piyush"];
+
+// Public deployment safety: never embed administrator passwords in client-side HTML.
+// Admin sign-in stays disabled until secure server-side/cloud authentication is configured.
+const ADMIN_ACCOUNTS={};
+
+function ccRead(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback;}catch(e){console.warn("ClassConnect storage reset:",key,e);return fallback;}}
+let users=ccRead("cc_users",[]);
+if(!Array.isArray(users)) users=[];
+let works=ccRead("cc_works",[]);
+if(!Array.isArray(works)) works=[];
+let currentUser="";
+let subscriptions={};
+let notifications=[];
+
+let settings=ccRead("cc_settings",{
+title:"ClassConnect",
+tagline:"Student Work Hub",
+heroTitle:"Share. Learn. Help Others.",
+heroText:"Upload your notes, homework and classwork. Other students can search, view your work, like it, dislike it and comment on it."
+});
+
+function saveData(){
+localStorage.setItem("cc_users",JSON.stringify(users));
+localStorage.setItem("cc_works",JSON.stringify(works));
+localStorage.setItem("cc_settings",JSON.stringify(settings));
+}
+
+function esc(value){
+return String(value??"").replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];
+});
+}
+
+function showLogin(){
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("registerBox").classList.add("hidden");
+document.getElementById("loginTab").classList.add("active");
+document.getElementById("registerTab").classList.remove("active");
+}
+
+function showRegister(){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("registerBox").classList.remove("hidden");
+document.getElementById("loginTab").classList.remove("active");
+document.getElementById("registerTab").classList.add("active");
+}
+
+function register(){
+let name=document.getElementById("regName").value.trim();
+let username=document.getElementById("regUsername").value.trim().toLowerCase();
+let password=document.getElementById("regPassword").value;
+let cls=document.getElementById("regClass").value;
+let section=document.getElementById("regSection").value.trim();
+let roll=document.getElementById("regRoll").value.trim();
+
+if(!name||!username||!password||!cls||!section){
+return msg("Please fill all required fields.");
+}
+
+if(username.length<3)return msg("Username must contain at least 3 characters.");
+
+if(users.some(u=>u.username===username)||ADMIN_USERS.includes(username)){
+return msg("Username already exists.");
+}
+
+users.push({
+id:"u_"+Date.now(),
+name,username,password,class:cls,
+section,roll,likesReceived:0,
+points:0,rewards:0,created:new Date().toISOString()
+});
+
+saveData();
+alert("Account created successfully!");
+showLogin();
+document.getElementById("loginUsername").value=username;
+}
+
+function login(){
+  const username=(document.getElementById("loginUsername")?.value||"").trim().toLowerCase();
+  const password=document.getElementById("loginPassword")?.value||"";
+  if(!username||!password){msg("Enter both username and password.");return;}
+  if(ADMIN_USERS.includes(username)){
+    if(!ADMIN_ACCOUNTS[username]){msg("Admin sign-in is temporarily disabled. Secure cloud authentication must be configured first.");return;}
+    if(password!==ADMIN_ACCOUNTS[username]){msg("Admin password is incorrect.");return;}
+    currentUser=username;
+  }else{
+    const user=users.find(u=>String(u.username||"").toLowerCase()===username && u.password===password);
+    if(!user){msg("Invalid username or password. Check spelling or create an account first.");return;}
+    currentUser=username;
+  }
+  try{localStorage.setItem("cc_current",currentUser);}catch(e){}
+  msg("");
+  document.getElementById("authScreen")?.classList.add("hidden");
+  document.getElementById("app")?.classList.remove("hidden");
+  document.getElementById("adminNav")?.classList.toggle("hidden",!isAdmin());
+  try{if(typeof applySettings==="function")applySettings();}catch(e){console.error("Settings:",e);}
+  try{if(typeof go==="function")go("home");}catch(e){console.error("Home render:",e);}
+  if(localStorage.getItem("cc_guide_seen")!=="1")setTimeout(()=>{try{showGuide();}catch(e){}},450);
+}
+
+function msg(text){
+document.getElementById("authMessage").textContent=text;
+}
+
+function isAdmin(){
+return ADMIN_USERS.includes(currentUser);
+}
+
+function getUser(username){
+return users.find(u=>u.username===username);
+}
+
+function showGuide(){
+  const el=document.getElementById('guideOverlay');
+  if(el)el.classList.remove('hidden');
+}
+function closeGuide(){
+  const el=document.getElementById('guideOverlay');
+  if(el)el.classList.add('hidden');
+  localStorage.setItem('cc_guide_seen','1');
+}
+function finishGuide(){closeGuide();}
+
+function openApp(){
+document.getElementById("authScreen").classList.add("hidden");
+document.getElementById("app").classList.remove("hidden");
+
+document.getElementById("adminNav").classList.toggle("hidden",!isAdmin());
+
+applySettings();
+go("home");
+setTimeout(()=>{ if(localStorage.getItem('cc_guide_seen')!=='1') showGuide(); },450);
+}
+
+function switchAccount(){
+if(!isAdmin())return;
+let username=prompt("Enter account username:");
+if(username===null)return;
+username=username.trim().toLowerCase();
+if(!username)return;
+let password=prompt("Enter password for @"+username+":");
+if(password===null)return;
+if(ADMIN_USERS.includes(username)){
+if(!ADMIN_ACCOUNTS[username]){alert("Admin sign-in is temporarily disabled. Secure cloud authentication must be configured first.");return;}
+if(password!==ADMIN_ACCOUNTS[username]){alert("Incorrect admin password.");return;}
+}else{
+let u=users.find(x=>x.username===username&&x.password===password);
+if(!u){alert("Invalid username or password.");return;}
+}
+currentUser=username;
+localStorage.setItem("cc_current",currentUser);
+openApp();
+}
+
+function logout(){
+localStorage.removeItem("cc_current");
+currentUser="";
+location.reload();
+}
+
+function applySettings(){
+document.title=settings.title;
+document.querySelector(".logo").childNodes[0].nodeValue="📚 "+settings.title+" ";
+document.getElementById("siteTagline").textContent=settings.tagline;
+document.getElementById("heroTitle").textContent=settings.heroTitle;
+document.getElementById("heroText").textContent=settings.heroText;
+}
+
+function go(page){
+
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+
+let el=document.getElementById(page+"Page");
+if(el)el.classList.remove("hidden");
+
+if(page==="home")renderHome();
+if(page==="school")renderSchoolHub();
+if(page==="find")searchWorks();
+if(page==="ranking")renderRanking();
+if(page==="profile")renderProfile();
+if(page==="admin")renderAdmin();
+if(page==="saved")renderSaved();
+if(page==="settings")renderSettings();
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderHome(){
+
+document.getElementById("statWorks").textContent=works.length;
+const studentCount=users.filter(u=>!u.role||u.role==='student').length;
+document.getElementById("statStudents").textContent=studentCount;
+
+let totalLikes=works.reduce((sum,w)=>sum+w.likes.length,0);
+document.getElementById("statLikes").textContent=totalLikes;
+
+let rewards=users.reduce((sum,u)=>sum+(u.rewards||0),0);
+document.getElementById("statRewards").textContent=rewards;
+
+let best=[...works].sort((a,b)=>{
+return (b.likes.length-b.dislikes.length)-(a.likes.length-a.dislikes.length);
+}).slice(0,3);
+
+let latest=[...works].sort((a,b)=>new Date(b.created)-new Date(a.created)).slice(0,5);
+
+document.getElementById("bestWorks").innerHTML=
+best.length?best.map(w=>workHTML(w)).join(""):'<div class="empty">No work uploaded yet.</div>';
+
+document.getElementById("latestWorks").innerHTML=
+latest.length?latest.map(w=>workHTML(w)).join(""):'<div class="empty">No work uploaded yet.</div>';
+}
+
+
+function pageGallery(w){
+  const pages=Array.isArray(w?.pages)?w.pages:[];
+  if(!pages.length)return "";
+  return `<div class="page-gallery">${pages.map((p,i)=>`<div class="page-card"><div class="page-label">📄 Page ${p.page||i+1}</div><img src="${esc(p.fileData||"")}" alt="Page ${p.page||i+1}" onclick="openPagePreview('${esc(w.id)}',${i})"><div class="page-count">${esc(p.fileName||"")}</div><button class="btn small" style="margin-top:8px" onclick="downloadPage('${esc(w.id)}',${i})">⬇️ Download Page ${p.page||i+1}</button></div>`).join("")}</div>`;
+}
+function openPagePreview(id,index){const w=works.find(x=>String(x.id)===String(id));const p=w?.pages?.[index];if(!p)return;const box=document.getElementById("imageLightbox"),img=document.getElementById("imageLightboxImg");if(box&&img){img.src=p.fileData;box.classList.add("show");}}
+function downloadPage(id,index){const w=works.find(x=>String(x.id)===String(id));const p=w?.pages?.[index];if(!p)return;const a=document.createElement("a");a.href=p.fileData;a.download=p.fileName||(`Page_${index+1}.jpg`);document.body.appendChild(a);a.click();a.remove();}
+
+function attachmentPreview(w){
+  if(w&&Array.isArray(w.pages)&&w.pages.length)return pageGallery(w);
+  if(!w||!w.fileData)return "";
+  const type=String(w.fileType||"").toLowerCase();
+  if(type.startsWith("image/")){
+    return `<div class="attachment-preview"><div class="preview-label">🖼️ Image preview — click image to enlarge</div><img src="${esc(w.fileData)}" alt="${esc(w.fileName||"Attached image")}" onclick="openImagePreview('${esc(w.id)}')"></div>`;
+  }
+  if(type==='application/pdf'){
+    return `<div class="attachment-preview"><div class="preview-label">📄 PDF attached</div><div class="meta">${esc(w.fileName||"Attached PDF")} — use Download to save it.</div></div>`;
+  }
+  return `<div class="attachment-preview"><div class="preview-label">📎 File attached</div><div class="meta">${esc(w.fileName||"Attached file")}</div></div>`;
+}
+function openImagePreview(id){
+  const w=works.find(x=>String(x.id)===String(id));
+  if(!w||!w.fileData||!String(w.fileType||"").toLowerCase().startsWith("image/"))return;
+  const box=document.getElementById("imageLightbox"),img=document.getElementById("imageLightboxImg");
+  if(!box||!img)return; img.src=w.fileData; box.classList.add("show");
+}
+function closeImagePreview(){const b=document.getElementById("imageLightbox");if(b)b.classList.remove("show");}
+
+function isSubscribed(username){const list=Array.isArray(subscriptions[currentUser])?subscriptions[currentUser]:[];return list.map(x=>String(x).toLowerCase()).includes(String(username).toLowerCase());}
+async function subscribeTo(username){username=String(username||"").trim().toLowerCase();if(!username||username===currentUser)return;if(!subscriptions[currentUser])subscriptions[currentUser]=[];const list=subscriptions[currentUser];const i=list.map(x=>String(x).toLowerCase()).indexOf(username);if(i>=0)list.splice(i,1);else list.push(username);await fbSave();renderCreatorList();refreshCurrentPage();toast(i>=0?"Unsubscribed from @"+username:"Subscribed to @"+username+" ✓");}
+function renderCreatorList(){const el=document.getElementById("creatorList");if(!el)return;const creators=[...new Set(works.filter(w=>w.username&&w.username!==currentUser).map(w=>String(w.username).toLowerCase()))];if(!creators.length){el.innerHTML='<div class="empty-notify">No classmates have posted work yet.</div>';return;}el.innerHTML=creators.map(x=>{const u=getUser(x),name=u?.name||x,sub=isSubscribed(x);return `<div class="creator-row"><div class="creator-info"><div class="creator-avatar">${esc(String(name).charAt(0).toUpperCase())}</div><div><b>${esc(name)}</b><div class="meta">@${esc(x)}</div></div></div><button class="subscribe-btn ${sub?"subscribed":""}" onclick="subscribeTo('${esc(x)}')">${sub?"✓ Subscribed":"Subscribe"}</button></div>`}).join("");}
+function showSubscribePopup(){if(currentUser){renderCreatorList();document.getElementById("subscribeModal")?.classList.add("show");}}
+function closeSubscribePopup(){document.getElementById("subscribeModal")?.classList.remove("show");}
+function updateNotificationBadge(){const b=document.getElementById("notifyBadge");if(!b)return;const n=notifications.filter(x=>x&&x.to===currentUser&&!x.read).length;b.textContent=n>99?"99+":n;b.style.display=n?"inline-flex":"none";}
+function showNotifications(){const e=document.getElementById("notificationList");if(!e)return;const a=notifications.filter(x=>x&&x.to===currentUser).sort((x,y)=>String(y.created||"").localeCompare(String(x.created||"")));e.innerHTML=a.length?a.slice(0,50).map(n=>`<div class="notify-item ${n.read?"":"unread"}"><b>${esc(n.title||"New notification")}</b><div>${esc(n.message||"")}</div><div class="meta">${n.created?new Date(n.created).toLocaleString():""}</div></div>`).join(""):'<div class="empty-notify">You have no notifications yet.</div>';}
+function toggleNotifications(){const p=document.getElementById("notifyPanel");if(!p)return;p.classList.toggle("show");showNotifications();}
+async function markNotificationsRead(){notifications.forEach(n=>{if(n&&n.to===currentUser)n.read=true});updateNotificationBadge();showNotifications();await fbSave();}
+async function notifySubscribersForWork(w){const creator=String(w.username||"").toLowerCase();Object.keys(subscriptions||{}).forEach(to=>{const a=Array.isArray(subscriptions[to])?subscriptions[to]:[];if(to!==creator&&a.map(x=>String(x).toLowerCase()).includes(creator)){notifications.push({id:"n_"+Date.now()+"_"+Math.random().toString(36).slice(2),to,title:"New post from @"+creator,message:(w.studentName||creator)+' posted "'+(w.title||"New work")+'" in '+(w.subject||"Classwork")+".",workId:w.id,created:new Date().toISOString(),read:false});}});updateNotificationBadge();}
+function workHTML(w){
+
+let likes=Array.isArray(w.likes)?w.likes:[];
+let dislikes=Array.isArray(w.dislikes)?w.dislikes:[];
+let liked=likes.includes(currentUser);
+let disliked=dislikes.includes(currentUser);
+let comments=w.comments||[];
+
+return `
+<div class="work">
+
+<div class="work-head">
+<div>
+<div class="work-title">${esc(w.title)}</div>
+
+<div class="meta">
+👤 <b>${esc(w.studentName)}</b> (@${esc(w.username)}) ·
+Class ${esc(w.class)}-${esc(w.section)}
+${w.roll?" · Roll "+esc(w.roll):""}
+<br>
+📚 ${esc(w.subject)} · ${esc(w.type)}
+${w.teacher?" · 👨‍🏫 "+esc(w.teacher):""}
+</div>
+</div>
+
+<div style="margin-top:10px"><button class="subscribe-btn ${isSubscribed(w.username)?"subscribed":""}" onclick="subscribeTo('${esc(w.username)}')">${isSubscribed(w.username)?"✓ Subscribed":"🔔 Subscribe"} @${esc(w.username)}</button></div>
+<div class="tags">
+<span class="tag">${esc(w.type)}</span>
+<span class="tag">Class ${esc(w.class)}-${esc(w.section)}</span>
+</div>
+</div>
+
+<div class="meta">
+${w.chapter?"📖 Chapter: "+esc(w.chapter)+" · ":""}
+${w.topic?"Topic: "+esc(w.topic)+" · ":""}
+${w.date?"Date: "+esc(w.date):""}
+</div>
+
+<div class="work-desc">${esc(w.description)}</div>
+
+${(Array.isArray(w.pages)&&w.pages.length)?pageGallery(w):(w.fileData?attachmentPreview(w)+`
+<div class="result-file">
+<span>📎 ${esc(w.fileName||"Attached file")}</span>
+<button class="search-download" onclick="downloadWork('${w.id}')">⬇️ Download</button>
+</div>`:"")}
+
+<div class="actions">
+
+<button class="btn small" onclick="openWork('${w.id}')">👁️ Open Work</button>
+
+<button class="btn small like ${liked?"active":""}"
+onclick="toggleLike('${w.id}')">
+👍 ${likes.length}
+</button>
+
+<button class="btn small dislike ${disliked?"active":""}"
+onclick="toggleDislike('${w.id}')">
+👎 ${dislikes.length}
+</button>
+
+<button class="btn secondary small"
+onclick="toggleComments('${w.id}')">
+💬 ${comments.length} Comments
+</button>
+
+<button class="btn secondary small" onclick="toggleSave('${w.id}')">🔖 ${isSaved(w.id)?"Saved":"Save"}</button>
+<button class="btn secondary small" onclick="shareWork('${w.id}')">↗ Share</button>
+
+${(w.username===currentUser||isAdmin())?`<button class="btn secondary small" onclick="editWork('${w.id}')">✏️ Edit</button><button class="btn danger small" onclick="deleteWork('${w.id}')">🗑 Delete</button>`:""}
+
+</div>
+
+<div id="comments_${w.id}" class="comments hidden">
+
+${comments.map((c,i)=>`
+<div class="comment">
+<b>${esc(c.name)}</b> · @${esc(c.username)}
+<br>${esc(c.text)}
+<br><small>${new Date(c.date).toLocaleString()}</small>
+${isAdmin()?`<button class="btn danger small" style="float:right" onclick="deleteComment('${w.id}',${i})">Delete</button>`:""}
+</div>
+`).join("")}
+
+<div class="comment-form">
+<input id="comment_${w.id}" placeholder="Write a comment...">
+<button class="btn small" onclick="addComment('${w.id}')">Send</button>
+</div>
+
+</div>
+
+</div>`;
+}
+
+function toggleComments(id){
+document.getElementById("comments_"+id).classList.toggle("hidden");
+}
+
+function addComment(id){
+
+let input=document.getElementById("comment_"+id);
+let text=input.value.trim();
+
+if(!text)return;
+
+let w=works.find(x=>x.id===id);
+if(!w)return;
+
+if(!w.comments)w.comments=[];
+
+w.comments.push({
+username:currentUser,
+name:isAdmin()?currentUser:getUser(currentUser).name,
+text,
+date:new Date().toISOString()
+});
+
+saveData();
+searchWorks();
+}
+
+function deleteComment(id,index){
+
+if(!isAdmin())return;
+
+let w=works.find(x=>x.id===id);
+if(!w)return;
+
+w.comments.splice(index,1);
+saveData();
+renderAdmin();
+}
+
+function toggleLike(id){
+
+if(!currentUser)return;
+
+let w=works.find(x=>x.id===id);
+if(!w)return;
+
+w.likes=w.likes||[];
+w.dislikes=w.dislikes||[];
+
+let pos=w.likes.indexOf(currentUser);
+
+if(pos>=0){
+w.likes.splice(pos,1);
+}else{
+w.likes.push(currentUser);
+
+let dp=w.dislikes.indexOf(currentUser);
+if(dp>=0)w.dislikes.splice(dp,1);
+}
+
+recalculateUser(w.username);
+saveData();
+refreshCurrentPage();
+}
+
+function toggleDislike(id){
+
+if(!currentUser)return;
+
+let w=works.find(x=>x.id===id);
+if(!w)return;
+
+w.likes=w.likes||[];
+w.dislikes=w.dislikes||[];
+
+let pos=w.dislikes.indexOf(currentUser);
+
+if(pos>=0){
+w.dislikes.splice(pos,1);
+}else{
+w.dislikes.push(currentUser);
+
+let lp=w.likes.indexOf(currentUser);
+if(lp>=0)w.likes.splice(lp,1);
+}
+
+recalculateUser(w.username);
+saveData();
+refreshCurrentPage();
+}
+
+function recalculateUser(username){
+
+let u=getUser(username);
+if(!u)return;
+
+let likes=works
+.filter(w=>w.username===username)
+.reduce((sum,w)=>sum+(w.likes?.length||0),0);
+
+u.likesReceived=likes;
+u.points=Math.floor(likes/5);
+u.rewards=Math.floor(u.points/5);
+}
+
+function recalculateAll(){
+users.forEach(u=>recalculateUser(u.username));
+saveData();
+renderAdmin();
+renderRanking();
+renderHome();
+alert("Points and rewards recalculated.");
+}
+
+function previewSelectedPages(){
+  const input=document.getElementById("workFile"), list=document.getElementById("pagePreviewList");
+  if(!input||!list)return;
+  const files=[...input.files];
+  if(files.length>50){ alert("You can select up to 50 pages in one post."); input.value=""; list.innerHTML=""; return; }
+  list.innerHTML=files.map((f,i)=>`<div class="page-preview"><img src="${URL.createObjectURL(f)}"><div class="page-name"><b>Page ${i+1}</b><div class="meta">${esc(f.name)} · ${(f.size/1024/1024).toFixed(2)} MB</div></div></div>`).join("");
+}
+
+function postWork(){
+  let type=document.getElementById("workType").value;
+  let subject=document.getElementById("workSubject").value.trim();
+  let cls=document.getElementById("workClass").value;
+  let section=document.getElementById("workSection").value.trim();
+  let roll=document.getElementById("workRoll").value.trim();
+  let teacher=document.getElementById("workTeacher").value.trim();
+  let title=document.getElementById("workTitle").value.trim();
+  let chapter=document.getElementById("workChapter").value.trim();
+  let topic=document.getElementById("workTopic").value.trim();
+  let date=document.getElementById("workDate").value;
+  let description=document.getElementById("workDescription").value.trim();
+  let files=[...(document.getElementById("workFile")?.files||[])];
+  if(!subject||!section||!title||!description){alert("Please fill Subject, Section, Title and Work Content.");return;}
+  if(files.length>50){alert("You can select up to 50 pages in one post.");return;}
+  if(files.some(f=>!String(f.type).toLowerCase().startsWith("image/"))){alert("Please select photos/images only for multi-page posts.");return;}
+  if(files.some(f=>f.size>3*1024*1024)){alert("Each photo must be smaller than 3 MB.");return;}
+  let u=isAdmin()?null:getUser(currentUser);
+  let work={id:"w_"+Date.now()+"_"+Math.random().toString(36).slice(2),username:currentUser,userId:(isAdmin()?"":(u?.id||"")),studentName:isAdmin()?currentUser:u.name,class:cls,section,roll,teacher,type,subject,title,chapter,topic,date,description,likes:[],dislikes:[],comments:[],created:new Date().toISOString(),pages:[],fileName:files.length===1?files[0].name:"",fileType:files.length===1?files[0].type:"",fileData:null};
+  if(!files.length){
+    works.unshift(work); notifySubscribersForWork(work); saveData(); clearUpload(); alert("Work published! Other students can now find it."); go("find"); return;
+  }
+  const readers=files.map((file,index)=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=e=>resolve({page:index+1,fileName:file.name,fileType:file.type,fileData:e.target.result});r.onerror=reject;r.readAsDataURL(file);}));
+  Promise.all(readers).then(pages=>{
+    work.pages=pages;
+    if(pages.length===1){work.fileData=pages[0].fileData;work.fileName=pages[0].fileName;work.fileType=pages[0].fileType;}
+    works.unshift(work); notifySubscribersForWork(work); saveData(); clearUpload(); alert(`Published ONE post with ${pages.length} page${pages.length===1?"":"s"}.`); go("find");
+  }).catch(()=>alert("Could not read the selected photos. Please try again."));
+}
+
+function clearUpload(){
+[
+"workSubject","workSection","workRoll","workTeacher",
+"workTitle","workChapter","workTopic","workDate","workDescription","workFile"
+].forEach(id=>{
+let e=document.getElementById(id);
+if(e)e.value="";
+});
+}
+
+function downloadWork(id){
+  let w=works.find(x=>x.id===id);
+  if(!w||!w.fileData){toast("No file attached to this work");return;}
+  let a=document.createElement("a");
+  a.href=w.fileData;
+  a.download=w.fileName||((w.title||"student-work").replace(/[^a-z0-9_-]+/gi,"_")+".pdf");
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function openFile(id){
+
+let w=works.find(x=>x.id===id);
+if(!w||!w.fileData)return;
+
+let a=document.createElement("a");
+a.href=w.fileData;
+a.download=w.fileName||"student-work";
+a.target="_blank";
+a.click();
+}
+
+function openWork(id){
+  const w=works.find(x=>String(x.id)===String(id));
+  const modal=document.getElementById("workModal");
+  const content=document.getElementById("workModalContent");
+  if(!w||!modal||!content){toast("Work could not be opened");return;}
+  const likes=Array.isArray(w.likes)?w.likes:[];
+  const dislikes=Array.isArray(w.dislikes)?w.dislikes:[];
+  const comments=Array.isArray(w.comments)?w.comments:[];
+  content.innerHTML=`
+    <h2 style="margin:5px 45px 10px 0">${esc(w.title||"Untitled Work")}</h2>
+    <div class="meta">👤 <b>${esc(w.studentName||w.username||"Student")}</b> · @${esc(w.username||"")} · Class ${esc(w.class||"-")}-${esc(w.section||"-")}</div>
+    <div class="tags"><span class="tag">${esc(w.subject||"Subject")}</span><span class="tag">${esc(w.type||"Work")}</span>${w.chapter?`<span class="tag">📖 ${esc(w.chapter)}</span>`:""}</div>
+    ${w.teacher?`<div class="meta">👨‍🏫 Teacher: ${esc(w.teacher)}</div>`:""}
+    ${attachmentPreview(w)}
+    <div class="work-desc" style="margin-top:18px">${esc(w.description||"")}</div>
+    ${w.fileData?`<div class="result-file" style="margin-top:18px;padding:12px;background:#f8fafc;border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center"><span>📎 ${esc(w.fileName||"Attached file")}</span><button class="btn small" onclick="downloadWork('${esc(w.id)}')">⬇️ Download</button></div>`:""}
+    <div class="actions" style="margin-top:18px"><button class="btn small">👍 ${likes.length}</button><button class="btn small secondary">👎 ${dislikes.length}</button><button class="btn small secondary">💬 ${comments.length} Comments</button></div>`;
+  modal.classList.add("show");
+}
+function closeWork(){const m=document.getElementById("workModal");if(m)m.classList.remove("show");}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWork();});
+
+function searchWorks(){
+
+let cls=(document.getElementById("searchClass")?.value||"").trim().toLowerCase();
+let subject=(document.getElementById("searchSubject")?.value||"").trim().toLowerCase();
+let chapter=(document.getElementById("searchTopic")?.value||"").trim().toLowerCase();
+
+let results=(Array.isArray(works)?works:[]).filter(w=>{
+  const wc=String(w.class||"").trim().toLowerCase();
+  const ws=String(w.subject||"").trim().toLowerCase();
+  const wh=String(w.chapter||"").trim().toLowerCase();
+  return (!cls || wc===cls)
+      && (!subject || ws.includes(subject))
+      && (!chapter || wh.includes(chapter));
+});
+
+let sort=document.getElementById("searchSort")?.value||"new";
+if(sort==="likes")results.sort((a,b)=>(b.likes?.length||0)-(a.likes?.length||0));
+else if(sort==="rating")results.sort((a,b)=>((b.likes?.length||0)-(b.dislikes?.length||0))-((a.likes?.length||0)-(a.dislikes?.length||0)));
+else results.sort((a,b)=>new Date(b.created)-new Date(a.created));
+
+document.getElementById("searchResultTitle").textContent=results.length+" Work Result"+(results.length===1?"":"s");
+document.getElementById("searchResults").innerHTML=results.length
+  ? results.map(w=>workHTML(w)).join("")
+  : '<div class="empty">🔎 No matching work found.<br>Try another class, subject or chapter.</div>';
+}
+function clearSearch(){
+  const c=document.getElementById("searchClass");
+  const sub=document.getElementById("searchSubject");
+  const ch=document.getElementById("searchTopic");
+  if(c)c.value="";
+  if(sub)sub.value="";
+  if(ch)ch.value="";
+  searchWorks();
+}
+function deleteWork(id){
+
+let w=works.find(x=>x.id===id);
+if(!w)return;
+
+if(w.username!==currentUser&&!isAdmin())return;
+
+if(!confirm("Delete this work?"))return;
+
+works=works.filter(x=>x.id!==id);
+recalculateAll();
+saveData();
+refreshCurrentPage();
+}
+
+function refreshCurrentPage(){
+
+let visible=document.querySelector("main section:not(.hidden)");
+
+if(visible?.id==="homePage")renderHome();
+else if(visible?.id==="findPage")searchWorks();
+else if(visible?.id==="rankingPage")renderRanking();
+else if(visible?.id==="profilePage")renderProfile();
+else if(visible?.id==="adminPage")renderAdmin();
+}
+
+function renderRanking(){
+
+let sorted=[...users].sort((a,b)=>{
+return (b.points||0)-(a.points||0)||
+(b.likesReceived||0)-(a.likesReceived||0);
+});
+
+document.getElementById("leaderboard").innerHTML=sorted.length?
+sorted.map((u,i)=>`
+
+<div class="leader">
+
+<div class="rank">${i+1}</div>
+
+<div class="avatar">
+${esc(u.name.charAt(0).toUpperCase())}
+</div>
+
+<div class="leader-info">
+<b>${esc(u.name)}</b> @${esc(u.username)}
+<br>
+<span class="meta">
+Class ${esc(u.class)}-${esc(u.section)}
+· ${u.likesReceived||0} likes
+</span>
+</div>
+
+<div>
+<span class="points">${u.points||0} pts</span>
+${u.rewards?`<span class="reward">🏆 ${u.rewards} Reward${u.rewards>1?"s":""}</span>`:""}
+</div>
+
+</div>
+
+`).join("")
+:'<div class="empty">No students yet.</div>';
+}
+
+function renderSettings(){if(isAdmin())return;let u=getUser(currentUser);if(!u)return;document.getElementById("setName").value=u.name||"";document.getElementById("setClass").value=u.class||"9";document.getElementById("setSection").value=u.section||"";document.getElementById("setRoll").value=u.roll||""}
+
+function renderProfile(){
+  const info=document.getElementById("profileInfo");
+  const mineEl=document.getElementById("myWorks");
+  if(!info||!mineEl)return;
+
+  let u=getUser(currentUser);
+
+  // Firebase Auth can succeed before a profile record is available.
+  // Never crash the profile page when that happens.
+  if(!u){
+    info.innerHTML=`<div class="notice">
+      <b>👤 Profile setup</b><br>
+      Your Firebase account is logged in, but your student profile record is not available yet.
+      <div class="actions" style="margin-top:12px">
+        <button class="btn" onclick="repairMyProfile()">Create / Repair Profile</button>
+      </div>
+    </div>`;
+    mineEl.innerHTML='<div class="empty">No profile-linked work yet.</div>';
+    return;
+  }
+
+  if(isAdmin()){
+    info.innerHTML=`<h3>👑 ${esc(currentUser)}</h3><p style="margin-top:8px">Super Administrator</p>`;
+  }else{
+    const safeName=String(u.name||u.username||currentUser||"Student");
+    info.innerHTML=`
+      <div style="display:flex;gap:15px;align-items:center">
+        <div class="avatar">${esc(safeName.charAt(0).toUpperCase())}</div>
+        <div>
+          <h2>${esc(safeName)}</h2>
+          <p>@${esc(u.username||currentUser)} · Class ${esc(u.class||"-")}-${esc(u.section||"-")} · Roll ${esc(u.roll||"-")}</p>
+          <p style="margin-top:8px">👍 ${u.likesReceived||0} Likes · ⭐ ${u.points||0} Points · 🏆 ${u.rewards||0} Rewards</p>
+        </div>
+      </div>`;
+  }
+
+  let mine=works.filter(w=>String(w.username||"").trim().toLowerCase()===String(currentUser||"").trim().toLowerCase() || (u.id && w.userId===u.id));
+  mineEl.innerHTML=mine.length?mine.map(w=>workHTML(w)).join(""):'<div class="empty">You have not posted any work yet.</div>';
+}
+
+async function repairMyProfile(){
+  if(!fbAuth.currentUser)return;
+  const username=fbUsernameFromUser(fbAuth.currentUser)||currentUser;
+  const name=prompt("Full name:",username);
+  if(name===null)return;
+  const cls=prompt("Class:","9");
+  if(cls===null)return;
+  const section=prompt("Section:","");
+  if(section===null)return;
+  const roll=prompt("Roll number:","");
+  if(roll===null)return;
+  const u={id:fbAuth.currentUser.uid,name:name.trim()||username,username,class:String(cls).trim(),section:section.trim(),roll:roll.trim(),likesReceived:0,points:0,rewards:0,created:new Date().toISOString(),role:"student"};
+  const old=users.find(x=>x.username===username);
+  if(old)Object.assign(old,u);else users.push(u);
+  currentUser=username;
+  await fbSave();
+  renderProfile();
+  renderHome();
+  toast("Profile repaired");
+}
+
+function renderAdmin(){
+
+if(!isAdmin())return;
+
+document.getElementById("adminName").textContent=currentUser;
+
+document.getElementById("admWorks").textContent=works.length;document.getElementById("admUsers").textContent=users.length;document.getElementById("admComments").textContent=works.reduce((n,w)=>n+(w.comments?.length||0),0);
+document.getElementById("editTitle").value=settings.title;
+document.getElementById("editTagline").value=settings.tagline;
+document.getElementById("editHeroTitle").value=settings.heroTitle;
+document.getElementById("editHeroText").value=settings.heroText;
+
+document.getElementById("adminUsers").innerHTML=
+users.length?users.map(u=>`
+
+<div class="work">
+<b>${esc(u.name)}</b> @${esc(u.username)}
+<div class="meta">
+Class ${esc(u.class)}-${esc(u.section)} · Roll ${esc(u.roll||"-")}
+<br>👍 ${u.likesReceived||0} Likes · ⭐ ${u.points||0} Points · 🏆 ${u.rewards||0} Rewards
+</div>
+
+<div class="actions">
+<button class="btn danger small" onclick="adminDeleteUser('${u.username}')">Delete User</button>
+<button class="btn secondary small" onclick="adminResetUser('${u.username}')">Reset Points</button>
+</div>
+</div>
+
+`).join("")
+:'<div class="empty">No registered students.</div>';
+
+document.getElementById("adminWorks").innerHTML=
+works.length?works.map(w=>`
+
+<div class="work">
+<b>${esc(w.title)}</b>
+<div class="meta">
+By ${esc(w.studentName)} (@${esc(w.username)})
+· Class ${esc(w.class)}-${esc(w.section)}
+· ${esc(w.subject)}
+<br>
+👍 ${w.likes.length} · 👎 ${w.dislikes.length} · 💬 ${(w.comments||[]).length}
+</div>
+<div class="actions">
+<button class="btn danger small" onclick="deleteWork('${w.id}')">Delete Work</button>
+</div>
+</div>
+
+`).join("")
+:'<div class="empty">No work posted.</div>';
+
+let allComments=[];
+
+works.forEach(w=>{
+(w.comments||[]).forEach((c,i)=>{
+allComments.push({w,c,i});
+});
+});
+
+document.getElementById("adminComments").innerHTML=
+allComments.length?
+allComments.map(x=>`
+
+<div class="comment">
+<b>${esc(x.c.name)}</b> @${esc(x.c.username)}
+<br>
+${esc(x.c.text)}
+<br>
+<small>On: ${esc(x.w.title)}</small>
+<button class="btn danger small" style="float:right"
+onclick="deleteComment('${x.w.id}',${x.i})">Delete</button>
+</div>
+
+`).join("")
+:'<div class="empty">No comments.</div>';
+}
+renderAdminAnnouncements();
+
+function saveSiteSettings(){
+
+if(!isAdmin())return;
+
+settings.title=document.getElementById("editTitle").value.trim()||"ClassConnect";
+settings.tagline=document.getElementById("editTagline").value.trim()||"Student Work Hub";
+settings.heroTitle=document.getElementById("editHeroTitle").value.trim()||"Share. Learn. Help Others.";
+settings.heroText=document.getElementById("editHeroText").value.trim()||"Upload your notes and work.";
+
+saveData();
+applySettings();
+alert("Website changes saved.");
+}
+
+function adminDeleteUser(username){
+
+if(!isAdmin())return;
+
+if(!confirm("Delete this student account and all their work?"))return;
+
+users=users.filter(u=>u.username!==username);
+works=works.filter(w=>w.username!==username);
+
+saveData();
+renderAdmin();
+renderHome();
+}
+
+function adminResetUser(username){
+
+if(!isAdmin())return;
+
+let u=getUser(username);
+if(!u)return;
+
+u.points=0;
+u.rewards=0;
+u.likesReceived=0;
+
+saveData();
+renderAdmin();
+alert("Student points and rewards reset.");
+}
+
+function resetAllData(){
+
+if(!isAdmin())return;
+
+let confirmText=prompt(
+"Type DELETE ALL to erase all student accounts, work, likes, comments and rankings:"
+);
+
+if(confirmText!=="DELETE ALL")return;
+
+users=[];
+works=[];
+announcements=[];
+reports=[];
+saveExtra();
+
+saveData();
+
+alert("All student data has been deleted.");
+location.reload();
+}
+
+
+function isSaved(id){let a=JSON.parse(localStorage.getItem("cc_saved_"+currentUser)||"[]");return a.includes(id)}
+function toggleSave(id){if(!currentUser)return;let key="cc_saved_"+currentUser;let a=JSON.parse(localStorage.getItem(key)||"[]");if(a.includes(id))a=a.filter(x=>x!==id);else a.push(id);localStorage.setItem(key,JSON.stringify(a));refreshCurrentPage();toast(a.includes(id)?"Work saved":"Removed from saved")}
+function renderSaved(){let ids=JSON.parse(localStorage.getItem("cc_saved_"+currentUser)||"[]");let q=(document.getElementById("savedSearch")?.value||"").toLowerCase();let a=works.filter(w=>ids.includes(w.id)&&[w.title,w.subject,w.studentName,w.topic,w.chapter].join(" ").toLowerCase().includes(q));let sort=document.getElementById("savedSort")?.value||"new";if(sort==="likes")a.sort((x,y)=>(y.likes?.length||0)-(x.likes?.length||0));else a.sort((x,y)=>new Date(y.created)-new Date(x.created));document.getElementById("savedResults").innerHTML=a.length?a.map(w=>workHTML(w)).join(""): '<div class="empty">🔖 No saved work yet.</div>'}
+function shareWork(id){let w=works.find(x=>x.id===id);if(!w)return;let text=w.title+" — "+w.subject+" by "+w.studentName;if(navigator.share)navigator.share({title:w.title,text});else navigator.clipboard?.writeText(text).then(()=>toast("Work details copied"));}
+function toast(text){let n=document.getElementById("toast");if(!n){n=document.createElement("div");n.id="toast";n.className="notification";document.body.appendChild(n)}n.textContent=text;n.style.display="block";clearTimeout(window._toast);window._toast=setTimeout(()=>n.style.display="none",2200)}
+function setTheme(mode){let actual=mode;if(mode==="system")actual=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.body.classList.toggle("dark",actual==="dark");localStorage.setItem("cc_theme",mode);toast("Theme updated")}
+function loadTheme(){setTheme(localStorage.getItem("cc_theme")||"system")}
+async function saveProfileSettings(){
+  if(isAdmin()){toast("Admin profile is managed separately");return;}
+  let u=getUser(currentUser);
+  if(!u){toast("Profile record not found");return;}
+  u.name=document.getElementById("setName").value.trim()||u.name;
+  u.class=document.getElementById("setClass").value;
+  u.section=document.getElementById("setSection").value.trim()||u.section;
+  u.roll=document.getElementById("setRoll").value.trim();
+  if(fbAuth?.currentUser){await fbSave();}else{saveData();}
+  renderProfile();
+  renderHome();
+  toast("Profile updated");
+}
+function changePassword(){if(isAdmin()){alert("Admin passwords are fixed in this demo version.");return}let u=getUser(currentUser);let old=prompt("Current password:");if(old!==u.password)return alert("Current password is incorrect.");let p=prompt("New password:");if(!p||p.length<4)return alert("Password must be at least 4 characters.");u.password=p;saveData();toast("Password changed")}
+
+
+function exportData(){if(!isAdmin())return;let data={users,works,settings,version:2,exported:new Date().toISOString()};let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="ClassConnect_Backup.json";a.click();URL.revokeObjectURL(a.href);toast("Backup exported")}
+function importData(){if(!isAdmin())return;let input=document.createElement("input");input.type="file";input.accept="application/json";input.onchange=()=>{let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.users)||!Array.isArray(d.works))throw 0;users=d.users;works=d.works;settings=d.settings||settings;saveData();alert("Backup imported successfully.");location.reload()}catch(e){alert("Invalid ClassConnect backup file.")}};r.readAsText(f)};input.click()}
+
+function autoLogin(){
+
+if(currentUser){
+openApp();
+}
+}
+
+loadTheme();
+autoLogin();
+
+
+/* SCHOOL-READY FEATURES */
+// Declare these before Firebase functions use them.
+var announcements=JSON.parse(localStorage.getItem("cc_announcements")||"[]");
+var reports=JSON.parse(localStorage.getItem("cc_reports")||"[]");
+function saveExtra(){localStorage.setItem("cc_announcements",JSON.stringify(announcements));localStorage.setItem("cc_reports",JSON.stringify(reports));}
+function toast(text){let x=document.createElement("div");x.className="toast";x.textContent=text;document.body.appendChild(x);setTimeout(()=>x.remove(),2200);}
+function renderSchoolHub(){let a=[...announcements].sort((x,y)=>new Date(y.date||y.created)-new Date(x.date||x.created));let al=document.getElementById("announcementsList");let dl=document.getElementById("deadlinesList");if(!al||!dl)return;al.innerHTML=a.length?a.map(x=>`<div class="announcement"><h3>📢 ${esc(x.title)}</h3><p style="margin:7px 0;line-height:1.5">${esc(x.text)}</p><small>${x.date?"📅 "+esc(x.date)+" · ":""}<span class="status-dot"></span>Published by ${esc(x.by||"Administrator")}</small></div>`).join(""):"<div class='empty'>No announcements yet.</div>";let today=new Date().toISOString().slice(0,10);let future=a.filter(x=>x.date&&x.date>=today);dl.innerHTML=future.length?future.map(x=>`<div class="announcement"><b>📅 ${esc(x.date)}</b> — ${esc(x.title)}<br><span class="meta">${esc(x.text)}</span></div>`).join(""):"<div class='empty'>No upcoming tasks or deadlines.</div>";}
+function addAnnouncement(){if(!isAdmin())return;let title=document.getElementById("annTitle").value.trim(),text=document.getElementById("annText").value.trim(),date=document.getElementById("annDate").value;if(!title||!text){alert("Enter an announcement title and message.");return}announcements.unshift({id:"a_"+Date.now(),title,text,date,by:currentUser,created:new Date().toISOString()});saveExtra();document.getElementById("annTitle").value="";document.getElementById("annText").value="";document.getElementById("annDate").value="";renderSchoolHub();renderAdminAnnouncements();toast("Announcement published");}
+function clearAnnouncements(){if(!isAdmin())return;if(!announcements.length){alert("There are no announcements to clear.");return}if(confirm("Delete all school announcements?")){announcements=[];saveExtra();renderSchoolHub();renderAdminAnnouncements();}}
+function renderAdminAnnouncements(){let el=document.getElementById("adminAnnouncements");if(!el)return;el.innerHTML=announcements.length?announcements.map(x=>`<div class="announcement"><b>${esc(x.title)}</b>${x.date?` · ${esc(x.date)}`:""}<div class="meta">${esc(x.text)}</div><button class="btn danger small" style="margin-top:8px" onclick="deleteAnnouncement('${x.id}')">Delete</button></div>`).join(""):"<div class='empty'>No announcements.</div>";}
+function deleteAnnouncement(id){if(!isAdmin())return;announcements=announcements.filter(x=>x.id!==id);saveExtra();renderSchoolHub();renderAdminAnnouncements();}
+function reportWork(id){let w=works.find(x=>x.id===id);if(!w)return;let reason=prompt("Why are you reporting this work? (spam, inappropriate, wrong information, other)");if(!reason)return;reports.push({id:"r_"+Date.now(),workId:id,username:currentUser,reason:reason.trim(),date:new Date().toISOString()});saveExtra();toast("Report sent to administrators");}
+function editWork(id){let w=works.find(x=>x.id===id);if(!w||(w.username!==currentUser&&!isAdmin()))return;let title=prompt("Edit title:",w.title);if(title===null)return;let desc=prompt("Edit description:",w.description);if(desc===null)return;w.title=title.trim()||w.title;w.description=desc.trim()||w.description;saveData();refreshCurrentPage();toast("Work updated");}
+</script>
+
+<div id="guideOverlay" class="guide-overlay hidden">
+<div class="guide-box" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+<div class="guide-head"><div><h2 id="guideTitle">📖 Welcome to ClassConnect</h2><div class="meta">A quick guide to everything you can do here</div></div><button class="guide-close" onclick="closeGuide()">✕</button></div>
+<div class="guide-grid">
+<div class="guide-item"><b>🏠 Home</b><p>See website updates, quick actions, statistics, best work and the latest uploads.</p></div>
+<div class="guide-item"><b>🏫 School Hub</b><p>Check school information, announcements and upcoming tasks shared on ClassConnect.</p></div>
+<div class="guide-item"><b>🔎 Find Work</b><p>Choose Class, Subject and Chapter to find notes, homework, classwork and projects.</p></div>
+<div class="guide-item"><b>➕ Post Work</b><p>Upload your work with its class, section, subject and chapter. You can select up to 50 photo pages in one post. They appear Page 1, Page 2, Page 3 and so on.</p></div>
+<div class="guide-item"><b>❤️ Like / 👎 Dislike</b><p>Give useful feedback on other students' work. Each account can keep one reaction at a time.</p></div>
+<div class="guide-item"><b>💬 Comments</b><p>Ask questions, give helpful feedback and discuss the uploaded work.</p></div>
+<div class="guide-item"><b>🔔 Subscribe & Notifications</b><p>Subscribe to a student to get an in-app notification when that student posts new work.</p></div>
+<div class="guide-item"><b>🔖 Saved</b><p>Bookmark useful work so you can quickly find it again later.</p></div>
+<div class="guide-item"><b>🏆 Ranking & Rewards</b><p>Students earn points from likes. Every 5 likes = 1 point, and every 5 points = 1 reward.</p></div>
+<div class="guide-item"><b>👤 Profile</b><p>View your account, uploaded work, likes received and contribution progress.</p></div>
+<div class="guide-item"><b>🛠️ Settings</b><p>Customize available website preferences such as theme and profile settings.</p></div>
+<div class="guide-item"><b>⚙️ Admin</b><p>Administrators can manage students and work, edit website content, moderate comments, recalculate rankings and use backup/reset tools.</p></div>
+</div>
+<div class="guide-actions"><button class="btn secondary" onclick="closeGuide()">Skip / Close</button><button class="btn" onclick="finishGuide()">Got it — Start using ClassConnect</button></div>
+</div></div>
+<div id="imageLightbox" class="image-lightbox" onclick="closeImagePreview()"><button onclick="event.stopPropagation();closeImagePreview()">✕</button><img id="imageLightboxImg" src="" alt="Image preview" onclick="event.stopPropagation()"></div>
+</body>
+</html>
